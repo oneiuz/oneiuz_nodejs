@@ -4,6 +4,13 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch: # Добавляет кнопку "Run workflow" в интерфейсе GitHub
+  workflow_run:
+    workflows: ["CI"] # Имя вашего CI workflow
+    types:
+      - completed
+    branches:
+      - main
 
 jobs:
   publish:
