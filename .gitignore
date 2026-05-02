@@ -1,0 +1,26 @@
+# Dependencies
+node_modules
+.pnpm-debug.log
+
+# Build outputs
+dist
+*.tsbuildinfo
+
+# Turbo
+.turbo
+
+# Testing
+coverage
+*.log
+
+# Env & Secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Changesets
+.changeset/*.lock

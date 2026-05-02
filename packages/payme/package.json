@@ -1,0 +1,40 @@
+{
+  "name": "@oneiuz/payme",
+  "version": "0.1.0",
+  "description": "Payme (Paycom) payment provider SDK for oneiuz_nodejs",
+  "license": "MIT",
+  "author": "oneiuz_nodejs contributors",
+  "homepage": "https://github.com/oneiuz/oneiuz_nodejs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oneiuz/oneiuz_nodejs.git",
+    "directory": "packages/payme"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc --project tsconfig.json",
+    "test": "vitest run",
+    "lint": "tsc --noEmit",
+    "dev": "tsc --project tsconfig.json --watch"
+  },
+  "dependencies": {
+    "@oneiuz/core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  }
+}
