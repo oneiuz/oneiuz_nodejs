@@ -1,14 +1,14 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { PaymeClient } from '../client.js';
-import { PaymeError } from '../types.js';
-import { ValidationError, HttpError } from '@oneiuz/core';
+import { PaymeError, type PaymeRawTransaction } from '../types.js';
+import { HttpError } from '@oneiuz/core';
 
 // ---------------------------------------------------------------------------
 // Mock @oneiuz/core's HttpClient so no real HTTP requests are made.
 // ---------------------------------------------------------------------------
 
 vi.mock('@oneiuz/core', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@oneiuz/core')>();
+  const actual = (await importOriginal()) as typeof import('@oneiuz/core');
 
   class MockHttpClient {
     request = vi.fn();
@@ -31,14 +31,16 @@ const CONFIG = {
 } as const;
 
 /** A minimal raw transaction returned by Payme's CheckTransaction. */
-function makeRawTx(overrides: Partial<{
-  id: string;
-  state: 1 | 2 | -1 | -2;
-  amount: number;
-  create_time: number;
-  perform_time: number;
-  cancel_time: number;
-}> = {}): { transaction: import('../types.js').PaymeRawTransaction } {
+function makeRawTx(
+  overrides: Partial<{
+    id: string;
+    state: 1 | 2 | -1 | -2;
+    amount: number;
+    create_time: number;
+    perform_time: number;
+    cancel_time: number;
+  }> = {},
+): { transaction: PaymeRawTransaction } {
   return {
     transaction: {
       id: overrides.id ?? 'payme_tx_001',
@@ -63,7 +65,7 @@ function makeRpcError(code: number, message: string) {
 
 function getRequestMock(client: PaymeClient): ReturnType<typeof vi.fn> {
   // Access private http field via index notation for testing purposes.
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   return (client as any).http.request as ReturnType<typeof vi.fn>;
 }
 
@@ -105,13 +107,19 @@ describe('PaymeClient', () => {
 
     it('throws ValidationError when amount is 0', async () => {
       await expect(
-        client.createTransaction({ amount: { amount: 0, currency: 'UZS' }, orderId: 'o1' }),
+        client.createTransaction({
+          amount: { amount: 0, currency: 'UZS' },
+          orderId: 'o1',
+        }),
       ).rejects.toThrow(/amount must be a positive integer/);
     });
 
     it('throws ValidationError when orderId is empty', async () => {
       await expect(
-        client.createTransaction({ amount: { amount: 1000, currency: 'UZS' }, orderId: '' }),
+        client.createTransaction({
+          amount: { amount: 1000, currency: 'UZS' },
+          orderId: '',
+        }),
       ).rejects.toThrow(/orderId is required/);
     });
 
@@ -144,7 +152,10 @@ describe('PaymeClient', () => {
     it('throws PaymeError when Payme API returns RPC error', async () => {
       requestMock.mockResolvedValueOnce(makeRpcError(-31001, 'Transaction not found'));
       await expect(
-        client.createTransaction({ amount: { amount: 1000, currency: 'UZS' }, orderId: 'o1' }),
+        client.createTransaction({
+          amount: { amount: 1000, currency: 'UZS' },
+          orderId: 'o1',
+        }),
       ).rejects.toThrow(PaymeError);
     });
   });
@@ -228,7 +239,10 @@ describe('PaymeClient', () => {
       });
       const tx = await client.cancelTransaction('payme_tx_001');
 
-      const callBody = requestMock.mock.calls[0]?.[2]?.body as { method: string; params: { id: string; reason: number } };
+      const callBody = requestMock.mock.calls[0]?.[2]?.body as {
+        method: string;
+        params: { id: string; reason: number };
+      };
       expect(callBody.method).toBe('CancelTransaction');
       expect(callBody.params.id).toBe('payme_tx_001');
       expect(callBody.params.reason).toBe(1); // default reason
@@ -238,9 +252,17 @@ describe('PaymeClient', () => {
 
     it('propagates HttpError from HttpClient', async () => {
       requestMock.mockRejectedValueOnce(
-        new HttpError({ message: 'Gateway error', status: 502, body: null, method: 'POST', url: 'https://test.paycom.uz/api/' }),
+        new HttpError({
+          message: 'Gateway error',
+          status: 502,
+          body: null,
+          method: 'POST',
+          url: 'https://test.paycom.uz/api/',
+        }),
       );
-      await expect(client.cancelTransaction('payme_tx_001')).rejects.toBeInstanceOf(HttpError);
+      await expect(client.cancelTransaction('payme_tx_001')).rejects.toBeInstanceOf(
+        HttpError,
+      );
     });
   });
 });

@@ -161,7 +161,7 @@ export class PaymeError extends Error {
     const msg =
       typeof error.message === 'string'
         ? error.message
-        : error.message['en'] ?? JSON.stringify(error.message);
+        : (error.message['en'] ?? JSON.stringify(error.message));
 
     super(`Payme API error ${error.code}: ${msg}`);
     this.name = 'PaymeError';

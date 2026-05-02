@@ -7,17 +7,20 @@ First of all, thank you for considering contributing to **oneiuz**! It's people 
 This repository uses **pnpm** and **Turborepo**.
 
 1. **Clone the repository**:
+
    ```bash
    git clone https://github.com/oneiuz/oneiuz_nodejs.git
    cd oneiuz_nodejs
    ```
 
 2. **Install dependencies**:
+
    ```bash
    pnpm install
    ```
 
 3. **Build all packages**:
+
    ```bash
    pnpm run build
    ```

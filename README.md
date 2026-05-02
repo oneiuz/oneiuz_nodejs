@@ -7,10 +7,10 @@
 
 ## 📦 Packages
 
-| Package | Version | Description |
-|---------|---------|-------------|
-| [`@oneiuz/core`](./packages/core) | `0.1.0` | Shared HTTP client, types, and error classes. |
-| [`@oneiuz/payme`](./packages/payme) | `0.1.0` | Payme (Paycom) SDK implementation. |
+| Package                             | Version | Description                                   |
+| ----------------------------------- | ------- | --------------------------------------------- |
+| [`@oneiuz/core`](./packages/core)   | `0.1.0` | Shared HTTP client, types, and error classes. |
+| [`@oneiuz/payme`](./packages/payme) | `0.1.0` | Payme (Paycom) SDK implementation.            |
 
 ## 🚀 Quick Start
 
@@ -30,7 +30,7 @@ import { PaymeClient } from '@oneiuz/payme';
 const payme = new PaymeClient({
   merchantId: process.env.PAYME_MERCHANT_ID,
   secretKey: process.env.PAYME_SECRET_KEY,
-  testMode: true
+  testMode: true,
 });
 
 async function createPayment() {
@@ -38,7 +38,7 @@ async function createPayment() {
     amount: { amount: 500000, currency: 'UZS' }, // 5,000 UZS
     orderId: 'ORD-123',
   });
-  
+
   console.log('Transaction created:', transaction.id);
 }
 ```

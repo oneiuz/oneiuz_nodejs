@@ -31,6 +31,7 @@
     "build": "tsc --project tsconfig.json",
     "test": "vitest run",
     "lint": "tsc --noEmit",
+    "lint:fix": "eslint src --fix",
     "dev": "tsc --project tsconfig.json --watch"
   },
   "dependencies": {

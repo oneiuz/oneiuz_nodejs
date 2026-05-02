@@ -160,15 +160,17 @@ export class PaymeClient implements PaymentProvider {
    */
   async createTransaction(params: CreateTransactionParams): Promise<Transaction> {
     if (params.amount.amount <= 0) {
-      throw new ValidationError('amount must be a positive integer in tiyin', [
-        'amount',
-      ]);
+      throw new ValidationError('amount must be a positive integer in tiyin', ['amount']);
     }
     if (!params.orderId) {
       throw new ValidationError('orderId is required', ['orderId']);
     }
 
-    const result = await this.rpc<{ transaction: string; create_time: number; state: PaymeTransactionState }>('CreateTransaction', {
+    const result = await this.rpc<{
+      transaction: string;
+      create_time: number;
+      state: PaymeTransactionState;
+    }>('CreateTransaction', {
       id: params.orderId,
       time: Date.now(),
       amount: params.amount.amount,

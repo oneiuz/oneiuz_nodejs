@@ -161,9 +161,7 @@ export class HttpClient {
             ...this.defaultHeaders,
             ...options.headers,
           },
-          ...(options.body !== undefined
-            ? { body: JSON.stringify(options.body) }
-            : {}),
+          ...(options.body !== undefined ? { body: JSON.stringify(options.body) } : {}),
           signal: controller.signal,
         });
 

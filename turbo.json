@@ -5,10 +5,16 @@
       "dependsOn": ["^build"],
       "outputs": ["dist/**"]
     },
+    "lint": {
+      "dependsOn": ["^build"],
+      "cache": true
+    },
+    "lint:fix": {
+      "cache": false
+    },
     "test": {
       "dependsOn": ["^build"]
     },
-    "lint": {},
     "dev": {
       "persistent": true,
       "cache": false

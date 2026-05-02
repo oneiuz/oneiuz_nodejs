@@ -8,7 +8,11 @@ import { verifyWebhook } from '../webhook.js';
 const SECRET = 'my-secret-key';
 // base64("Paycom:my-secret-key") = "UGF5Y29tOm15LXNlY3JldC1rZXk="
 const VALID_AUTH = `Basic ${Buffer.from(`Paycom:${SECRET}`).toString('base64')}`;
-const SAMPLE_BODY = JSON.stringify({ id: 1, method: 'CheckPerformTransaction', params: {} });
+const SAMPLE_BODY = JSON.stringify({
+  id: 1,
+  method: 'CheckPerformTransaction',
+  params: {},
+});
 
 describe('verifyWebhook', () => {
   it('returns true for a valid secret and matching Authorization header', () => {
