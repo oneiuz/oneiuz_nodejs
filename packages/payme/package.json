@@ -1,9 +1,9 @@
 {
   "name": "@oneiuz/payme",
   "version": "0.1.0",
-  "description": "Payme (Paycom) payment provider SDK for oneiuz_nodejs",
+  "description": "Payme (Paycom) payment provider SDK for oneiuz",
   "license": "MIT",
-  "author": "oneiuz_nodejs contributors",
+  "author": "oneiuz contributors",
   "homepage": "https://github.com/oneiuz/oneiuz_nodejs",
   "repository": {
     "type": "git",
