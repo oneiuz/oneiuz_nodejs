@@ -1,0 +1,43 @@
+{
+  "name": "oneiuz",
+  "version": "0.1.0",
+  "description": "Unified SDK for Uzbekistan payment providers (Payme, Click, Uzum, etc.)",
+  "license": "MIT",
+  "author": "oneiuz contributors",
+  "homepage": "https://github.com/oneiuz/oneiuz_nodejs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oneiuz/oneiuz_nodejs.git",
+    "directory": "packages/oneiuz"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "lint": "eslint src --fix"
+  },
+  "dependencies": {
+    "@oneiuz/core": "workspace:*",
+    "@oneiuz/payme": "workspace:*"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.2",
+    "typescript": "^5.4.0"
+  }
+}

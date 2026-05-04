@@ -1,31 +1,30 @@
 # oneiuz
 
-**oneiuz** is a high-performance, production-ready collection of SDKs for Uzbekistan payment providers and government APIs. Built with TypeScript, it provides a unified interface and robust error handling for integrating local services.
+**oneiuz** is a high-performance, production-ready SDK for Uzbekistan payment providers and government APIs. It provides a unified interface and robust error handling for integrating local services through a single package.
 
 [![CI](https://github.com/oneiuz/oneiuz_nodejs/actions/workflows/ci.yml/badge.svg)](https://github.com/oneiuz/oneiuz_nodejs/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-## 📦 Packages
-
-| Package                             | Version | Description                                   |
-| ----------------------------------- | ------- | --------------------------------------------- |
-| [`@oneiuz/core`](./packages/core)   | `0.1.0` | Shared HTTP client, types, and error classes. |
-| [`@oneiuz/payme`](./packages/payme) | `0.1.0` | Payme (Paycom) SDK implementation.            |
-
-## 🚀 Quick Start
-
-### Installation
+## 📦 Installation
 
 Using pnpm (recommended):
 
 ```bash
-pnpm add @oneiuz/payme @oneiuz/core
+pnpm add oneiuz
 ```
+
+Or using npm:
+
+```bash
+npm install oneiuz
+```
+
+## 🚀 Quick Start
 
 ### Basic Usage (Payme)
 
 ```typescript
-import { PaymeClient } from '@oneiuz/payme';
+import { PaymeClient } from 'oneiuz';
 
 const payme = new PaymeClient({
   merchantId: process.env.PAYME_MERCHANT_ID,

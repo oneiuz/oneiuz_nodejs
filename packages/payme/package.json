@@ -1,6 +1,7 @@
 {
   "name": "@oneiuz/payme",
   "version": "0.1.0",
+  "private": true,
   "description": "Payme (Paycom) payment provider SDK for oneiuz",
   "license": "MIT",
   "author": "oneiuz contributors",

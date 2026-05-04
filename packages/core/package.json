@@ -1,6 +1,7 @@
 {
   "name": "@oneiuz/core",
   "version": "0.1.0",
+  "private": true,
   "description": "Core HTTP client, error classes, and shared types for oneiuz",
   "license": "MIT",
   "author": "oneiuz contributors",
